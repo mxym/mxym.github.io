@@ -1,0 +1,87 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+    type: "video" | "model";
+}
+const video = Astro.props.type === "video";
+const title = video ? "建模短片" : "可动模型";
+const source = video ? "/astra/assembly.mp4" : "/astra/index.html";
+---
+
+<figure class="not-prose">
+    <figcaption>
+        <Icon name={video ? "material-symbols:movie-outline-rounded" : "material-symbols:view-in-ar-rounded"} />
+        <strong>{title}</strong>
+        <span>{video ? "00:24 · 1080p / 60 fps" : "3D · 12 个视角"}</span>
+        <a class="no-styling" href={source} target="_blank" rel="noopener"
+            aria-label={`单独打开${title}`} title={`单独打开${title}`}>
+            <Icon name="material-symbols:open-in-new-rounded" />
+        </a>
+    </figcaption>
+    {video ? (
+        <video aria-label={title} controls playsinline preload="none" width="1920" height="1080"
+            poster="/astra/portrait.webp" src={source}>
+            <a href={source}>观看建模短片</a>
+        </video>
+    ) : (
+        <iframe title="可动模型全景" src={source} loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+    )}
+</figure>
+
+<style>
+    figure {
+        margin: 1.5rem 0 1.75rem;
+        container-type: inline-size;
+    }
+    figcaption {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        margin-bottom: .55rem;
+        line-height: 1.4;
+        color: var(--btn-content);
+        font-size: 1.3rem;
+    }
+    strong {
+        color: var(--tw-prose-headings);
+        font-size: 1.05rem;
+    }
+    span {
+        color: var(--tw-prose-captions);
+        font-size: .84rem;
+        font-variant-numeric: tabular-nums;
+    }
+    a {
+        margin-left: auto;
+        padding: .4rem;
+        border-radius: .5rem;
+        color: inherit;
+    }
+    a:hover, a:focus-visible {
+        background-color: var(--btn-regular-bg);
+    }
+    video, iframe {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 0;
+        border-radius: .75rem;
+        background: #08132f;
+    }
+    video {
+        aspect-ratio: 16 / 9;
+    }
+    iframe {
+        aspect-ratio: 3 / 2;
+    }
+    @container (max-width: 580px) {
+        iframe {
+            aspect-ratio: 2 / 3;
+            min-height: 440px;
+            max-height: 650px;
+        }
+        figcaption { gap: .4rem; }
+        span { font-size: .76rem; }
+    }
+</style>

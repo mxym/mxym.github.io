@@ -23,12 +23,12 @@ export async function GET(context: APIContext) {
         title: siteConfig.title,
         description: siteConfig.subtitle || "No description",
         site: context.site ?? "https://fuwari.vercel.app",
-        items: blog.map((post) => {
-            const content =
-                typeof post.body === "string"
-                    ? post.body
-                    : String(post.body || "");
-            const cleanedContent = stripInvalidXmlChars(content);
+        items: await Promise.all(blog.map(async (post) => {
+            // MarkdownIt cannot render MDX imports or components.
+            const content = post.id.endsWith(".mdx")
+                ? (await post.render()).remarkPluginFrontmatter.excerpt || post.data.description
+                : post.body;
+            const cleanedContent = stripInvalidXmlChars(String(content || ""));
             return {
                 title: post.data.title,
                 pubDate: post.data.published,
@@ -40,7 +40,7 @@ export async function GET(context: APIContext) {
                     ]),
                 }),
             };
-        }),
+        })),
         customData: `<language>${siteConfig.lang}</language>`,
     });
 }
