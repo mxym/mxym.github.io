@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
+import { Icon } from "astro-icon/components";
 import Markdown from "@components/misc/Markdown.astro";
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import I18nKey from "../i18n/i18nKey";
@@ -38,6 +39,17 @@ const missingAboutDescription = i18n(I18nKey.aboutMissingDescription)
                     )
                 }
             </Markdown>
+            <a
+                href="https://wiki.154-36-186-25.sslip.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-no-swup
+                class="mt-5 inline-flex items-center gap-2 font-medium text-[var(--primary)] hover:underline underline-offset-4"
+            >
+                <Icon name="material-symbols:book-2-outline-rounded" class="text-xl" />
+                拾径 · 个人知识库
+                <Icon name="material-symbols:open-in-new-rounded" />
+            </a>
         </div>
     </div>
 </MainGridLayout>
