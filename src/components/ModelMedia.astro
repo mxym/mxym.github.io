@@ -3,17 +3,23 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
     type: "video" | "model";
+    project: "astra" | "claude";
 }
-const video = Astro.props.type === "video";
+const { type, project } = Astro.props;
+const media = {
+    astra: { clip: "assembly.mp4", poster: "portrait.webp", duration: "00:24", views: 12 },
+    claude: { clip: "claude.mp4", poster: "poster.webp", duration: "01:00", views: 6 },
+}[project];
+const video = type === "video";
 const title = video ? "建模短片" : "可动模型";
-const source = video ? "/astra/assembly.mp4" : "/astra/index.html";
+const source = `/${project}/${video ? media.clip : "index.html"}`;
 ---
 
 <figure class="not-prose">
     <figcaption>
         <Icon name={video ? "material-symbols:movie-outline-rounded" : "material-symbols:view-in-ar-rounded"} />
         <strong>{title}</strong>
-        <span>{video ? "00:24 · 1080p / 60 fps" : "3D · 12 个视角"}</span>
+        <span>{video ? `${media.duration} · 1080p / 60 fps` : `3D · ${media.views} 个视角`}</span>
         <a class="no-styling" href={source} target="_blank" rel="noopener"
             aria-label={`单独打开${title}`} title={`单独打开${title}`}>
             <Icon name="material-symbols:open-in-new-rounded" />
@@ -21,11 +27,11 @@ const source = video ? "/astra/assembly.mp4" : "/astra/index.html";
     </figcaption>
     {video ? (
         <video aria-label={title} controls playsinline preload="none" width="1920" height="1080"
-            poster="/astra/portrait.webp" src={source}>
+            poster={`/${project}/${media.poster}`} src={source}>
             <a href={source}>观看建模短片</a>
         </video>
     ) : (
-        <iframe title="可动模型全景" src={source} loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <iframe title="可动模型全景" src={source} loading="lazy" allowfullscreen></iframe>
     )}
 </figure>
 
